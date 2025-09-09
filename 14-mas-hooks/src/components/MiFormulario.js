@@ -1,0 +1,26 @@
+import React, { useState } from 'react'
+import { useForm } from '../hooks/useForm'
+
+export const MiFormulario = () => {
+
+  const {formulario, enviado, cambiado} = useForm({});
+
+  return (
+    <div>
+        <h1>Mi formulario</h1>
+        <p>Formulario para guardar un curso</p>
+        <p>Curso guardado: {formulario.titulo}</p>
+        <p>{JSON.stringify(formulario)}</p>
+
+        <form onSubmit={enviado} className='mi-formulario'>
+            <input type='text' name='titulo' onChange={cambiado} placeholder='Titulo' />
+            <input type='number' name='anio' onChange={cambiado} placeholder='Año publicacion' />
+            <textarea name='descripcion' onChange={cambiado} placeholder='Descripcion' />
+            <input type='text' name='autor' onChange={cambiado} placeholder='Autor' />
+            <input type='email' name='email' onChange={cambiado} placeholder='Correo de contacto' />
+
+            <input type='submit' value='Enviar' />
+        </form>
+    </div>
+  )
+}
